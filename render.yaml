@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: alaa-elakary-portfolio
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    autoDeploy: true
+    disk:
+      name: portfolio-storage
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /var/data/db
+      - key: UPLOAD_DIR
+        value: /var/data/uploads
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: ADMIN_INITIAL_USER
+        value: admin
+      - key: ADMIN_INITIAL_PASSWORD
+        sync: false
