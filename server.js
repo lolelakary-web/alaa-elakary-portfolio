@@ -22,7 +22,10 @@ const {
 const app = express();
 app.set('trust proxy', 1);
 const PORT = Number(process.env.PORT) || 3000;
-const UPLOAD_DIR = path.resolve(process.env.UPLOAD_DIR || path.join(__dirname, 'uploads'));
+const DEFAULT_UPLOAD_DIR = process.env.VERCEL
+  ? path.join('/tmp', 'alaa-portfolio-uploads')
+  : path.join(__dirname, 'uploads');
+const UPLOAD_DIR = path.resolve(process.env.UPLOAD_DIR || DEFAULT_UPLOAD_DIR);
 const SEED_ASSETS_DIR = path.join(__dirname, 'seed-assets');
 fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 
@@ -832,7 +835,11 @@ app.get('/{*splat}', (_req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
-app.listen(PORT, '0.0.0.0', () => {
-  console.log(`Alaa Elakary Portfolio server running at http://localhost:${PORT}`);
-  console.log(`Admin Dashboard available at http://localhost:${PORT}/admin`);
-});
+if (!process.env.VERCEL) {
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`Alaa Elakary Portfolio server running at http://localhost:${PORT}`);
+    console.log(`Admin Dashboard available at http://localhost:${PORT}/admin`);
+  });
+}
+
+module.exports = app;
